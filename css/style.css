@@ -1,5 +1,5 @@
 header {
-    background-color: rgb(255, 242, 189);
+    background-color: rgb(255, 254, 254);
     display: flex;
     justify-content: space-between;
     padding: 10px;
@@ -51,7 +51,7 @@ header div p {
 
 main button {
     border-radius: 10px;
-    background-color: rgb(126, 216, 70);
+    background-color: rgb(52, 99, 6);
     color: white;
     font-size: 14px;
     height: 40px;
@@ -75,7 +75,7 @@ main button:hover {
 }
 
 .kpi-container article {
-    background-color: rgb(255, 242, 189);
+    background-color: white;
     padding: 20px;
     border-radius: 15px;
     box-shadow: 0 4px 10px rgba(80, 65, 10, 0.15);
@@ -93,4 +93,13 @@ main button:hover {
     font-size: 25px;
     font-weight: bold;
 }
+#dashboard h1 {
+    color: rgb(65, 75, 35);
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 25px;
+    text-align: center;
+    letter-spacing: -1px;
+}
+
 
