@@ -1,0 +1,96 @@
+header {
+    background-color: rgb(255, 242, 189);
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+    padding-inline: 50px;
+}
+
+nav {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.active {
+    background-color: rgb(29, 17, 1);
+    padding: 8px;
+    border-radius: 10px;
+    color: rgb(233, 240, 161);
+}
+
+nav a {
+    text-decoration: none;
+    color: rgb(110, 99, 1);
+    text-decoration: none;
+    color: rgb(110, 99, 1);
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+nav a:hover {
+    transform: translateY(-3px);
+    color: rgb(233, 194, 21);
+}
+
+header img {
+    border-radius: 100px;
+    width: 50px;
+}
+
+header div {
+    display: flex;
+    gap: 10px;
+}
+
+header div p {
+    font-size: 16px;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    color: rgb(94, 75, 27); 
+    letter-spacing: 1.5px;
+}
+
+main button {
+    border-radius: 10px;
+    background-color: rgb(126, 216, 70);
+    color: white;
+    font-size: 14px;
+    height: 40px;
+    border: solid  rgb(228, 222, 194);
+    box-shadow: 0 3px 8px rgba(80, 65, 10, 0.25);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    margin-top: 5px;
+}
+
+main button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 10px rgba(80, 65, 10, 0.3);
+    cursor: pointer;
+}
+
+.kpi-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin: 30px 0;
+}
+
+.kpi-container article {
+    background-color: rgb(255, 242, 189);
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(80, 65, 10, 0.15);
+    text-align: center;
+    border: 1px solid rgb(220, 210, 160);
+}
+
+.kpi-container article h3 {
+    color: rgb(110, 99, 1);
+    font-size: 16px;
+}
+
+.kpi-container article p {
+    color: rgb(29, 17, 1);
+    font-size: 25px;
+    font-weight: bold;
+}
+
