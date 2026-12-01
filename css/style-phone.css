@@ -45,3 +45,73 @@
         flex-basis: 100%;
     }
 }
+
+
+@media (max-width: 600px) {
+    #form-meteo {
+        flex-direction: column;
+    }
+
+    .weather-info {
+        grid-template-columns: 1fr;
+    }
+
+    .weather-card {
+        padding: 15px;
+    }
+}
+
+
+@media (max-width: 600px) {
+    .plant-modal {
+        padding: 18px;
+    }
+
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .modal-actions {
+        flex-direction: column-reverse;
+    }
+
+    .modal-actions button {
+        width: 100%;
+    }
+
+    .modal-header h2 {
+        font-size: 20px;
+    }
+}
+
+
+@media (max-width: 600px) {
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .site-footer {
+        padding: 30px 20px 15px;
+    }
+}
+
+@media (max-width: 1024px) {
+    .plants-container {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .plants-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+}
+
+@media (max-width: 400px) {
+    .plants-container {
+        grid-template-columns: 1fr;
+    }
+}

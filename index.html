@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -6,33 +7,40 @@
     <title>FloraDesk</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/style-phone.css">
-
 </head>
 <body>
+
     <header>
         <div>
-        <img src="assets/images/logo.png" alt="FloraDesk">
-        <p>FloraDesk</p>
+            <img src="assets/images/logo.png" alt="FloraDesk">
+            <p>FloraDesk</p>
         </div>
+
         <nav>
             <a class="active" href="#dashboard">Tableau de bord</a>
             <a href="#inventaire">Inventaire</a>
             <a href="#meteo">Météo</a>
         </nav>
     </header>
+
     <main>
-        <button>+ Ajouter une plante</button>
+
+        <button type="button" id="ouvrir-modal">+ Ajouter une plante</button>
+
         <section id="dashboard">
             <h1>Votre stock, sous contrôle.</h1>
+
             <div class="kpi-container">
                 <article>
                     <h3>Références</h3>
                     <p id="total-references">0</p>
                 </article>
+
                 <article>
                     <h3>Quantité totale</h3>
                     <p id="total-quantity">0</p>
                 </article>
+
                 <article>
                     <h3>Valeur du stock</h3>
                     <p id="total-value">0 DH</p>
@@ -40,42 +48,202 @@
             </div>
         </section>
 
-<section id="inventaire">
-    <h2>Notre inventaire</h2>
+        <section id="inventaire">
+            <h2>Notre inventaire</h2>
 
-    <div class="inventory-controls">
-        <input
-            type="search"
-            id="recherche-plante"
-            placeholder="Rechercher une plante..."
-            aria-label="Rechercher une plante par nom"
-        >
+            <div class="inventory-controls">
 
-        <select id="filtre-categorie" aria-label="Filtrer par catégorie">
-            <option value="">Toutes les catégories</option>
-            <option value="Indoor">Indoor</option>
-            <option value="Aromatic">Aromatic</option>
-            <option value="Fruit tree">Fruit tree</option>
-            <option value="Succulent">Succulent</option>
-        </select>
+                <input
+                    type="search"
+                    id="recherche-plante"
+                    placeholder="Rechercher une plante..."
+                    aria-label="Rechercher une plante par nom"
+                >
 
-        <select id="tri-plantes" aria-label="Trier les plantes">
-            <option value="">Trier par...</option>
-            <option value="name-asc">Nom : A à Z</option>
-            <option value="name-desc">Nom : Z à A</option>
-            <option value="price-asc">Prix croissant</option>
-            <option value="price-desc">Prix décroissant</option>
-            <option value="quantity">Quantité</option>
-        </select>
-    </div>
+                <select id="filtre-categorie" aria-label="Filtrer par catégorie">
+                    <option value="">Toutes les catégories</option>
+                    <option value="Aromatique">Aromatique</option>
+                    <option value="Plante d'intérieur">Plante d'intérieur</option>
+                    <option value="Arbre fruitier">Arbre fruitier</option>
+                    <option value="Succulente">Succulente</option>
+                    <option value="Plante ornementale">Plante ornementale</option>
+                </select>
 
-    <div class="plants-container" id="liste-plantes"></div>
+                <select id="tri-plantes" aria-label="Trier les plantes">
+                    <option value="">Trier par...</option>
+                    <option value="name-asc">Nom : A à Z</option>
+                    <option value="name-desc">Nom : Z à A</option>
+                    <option value="price-asc">Prix croissant</option>
+                    <option value="price-desc">Prix décroissant</option>
+                    <option value="quantity">Quantité</option>
+                </select>
 
-    <p id="message-vide" hidden>Aucune plante trouvée.</p>
-</section>
+            </div>
 
+            <div class="plants-container" id="liste-plantes"></div>
 
+            <p id="message-vide" hidden>Aucune plante trouvée.</p>
+        </section>
+
+        <section id="meteo">
+            <h2>Météo agricole</h2>
+
+            <form id="form-meteo">
+                <input
+                    type="text"
+                    id="ville"
+                    placeholder="Entrez le nom d'une ville..."
+                    aria-label="Nom de la ville"
+                    required
+                >
+
+                <button type="submit">Rechercher</button>
+            </form>
+
+            <p id="chargement-meteo" hidden>Chargement...</p>
+            <p id="erreur-meteo" role="alert" hidden></p>
+
+            <div class="weather-card" id="resultat-meteo">
+                <h3 id="nom-ville">Ville sélectionnée</h3>
+
+                <div class="weather-info">
+                    <article>
+                        <h4>Température</h4>
+                        <p id="temperature">-- °C</p>
+                    </article>
+
+                    <article>
+                        <h4>Vent</h4>
+                        <p id="vent">-- km/h</p>
+                    </article>
+
+                    <article>
+                        <h4>Précipitations</h4>
+                        <p id="precipitations">-- mm</p>
+                    </article>
+                </div>
+
+                <div class="watering-advice">
+                    <h4>Conseil d'arrosage</h4>
+                    <p id="conseil-arrosage">En attente des données météo...</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="modal-overlay" id="plant-modal" hidden>
+            <div class="plant-modal">
+
+                <div class="modal-header">
+                    <h2 id="modal-title">Nouvelle plante</h2>
+                    <button type="button" id="fermer-modal" class="close-modal" aria-label="Fermer">×</button>
+                </div>
+
+                <form id="form-plante">
+
+                    <div class="form-group">
+                        <label for="nom">Nom de la plante</label>
+                        <input type="text" id="nom" name="nom" placeholder="Ex: Monstera">
+                        <small class="error-message" id="erreur-nom"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="nomScientifique">Nom scientifique</label>
+                        <input type="text" id="nomScientifique" name="nomScientifique" placeholder="Ex: Monstera deliciosa">
+                    </div>
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label for="categorie">Catégorie</label>
+                            <select id="categorie" name="categorie">
+                                <option value="">Choisir une catégorie</option>
+                                <option value="Aromatique">Aromatique</option>
+                                <option value="Plante d'intérieur">Plante d'intérieur</option>
+                                <option value="Arbre fruitier">Arbre fruitier</option>
+                                <option value="Succulente">Succulente</option>
+                                <option value="Plante ornementale">Plante ornementale</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="exposition">Exposition</label>
+                            <select id="exposition" name="exposition">
+                                <option value="">Choisir</option>
+                                <option value="Mi-ombre">Mi-ombre</option>
+                                <option value="Plein soleil">Plein soleil</option>
+                                <option value="Lumière indirecte">Lumière indirecte</option>
+                                <option value="Ombre">Ombre</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label for="quantite">Quantité</label>
+                            <input type="number" id="quantite" name="quantite" placeholder="Ex: 10">
+                            <small class="error-message" id="erreur-quantite"></small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="prix">Prix unitaire (DH)</label>
+                            <input type="number" id="prix" name="prix" placeholder="Ex: 50">
+                            <small class="error-message" id="erreur-prix"></small>
+                        </div>
+
+                    </div>
+
+                    <div class="form-group">
+                        <label for="image">Image URL (optionnel)</label>
+                        <input type="url" id="image" name="image" placeholder="https://example.com/image.jpg">
+                        <small class="error-message" id="erreur-image"></small>
+                    </div>
+
+                    <div class="modal-actions">
+                        <button type="button" id="annuler-modal">Annuler</button>
+                        <button type="submit" id="submit-plante">Ajouter la plante</button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
 
     </main>
+
+    <footer class="site-footer">
+
+        <div class="footer-content">
+
+            <div class="footer-brand">
+                <img src="assets/images/logo.png" alt="FloraDesk">
+                <h2>FloraDesk</h2>
+                <p>Gérez votre pépinière simplement et intelligemment.</p>
+            </div>
+
+            <div class="footer-links">
+                <h3>Navigation</h3>
+                <a href="#dashboard">Tableau de bord</a>
+                <a href="#inventaire">Inventaire</a>
+                <a href="#meteo">Météo</a>
+            </div>
+
+            <div class="footer-contact">
+                <h3>À propos</h3>
+                <p>Une solution pour mieux gérer vos plantes et votre stock.</p>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 FloraDesk. Tous droits réservés.</p>
+        </div>
+
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/main.js"></script>
+
 </body>
 </html>
