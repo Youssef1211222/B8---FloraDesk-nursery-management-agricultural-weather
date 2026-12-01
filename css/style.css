@@ -103,3 +103,61 @@ main button:hover {
 }
 
 
+#inventaire {
+    margin-top: 50px;
+}
+
+#inventaire h2 {
+    color: rgb(65, 75, 35);
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+.inventory-controls {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.inventory-controls input,
+.inventory-controls select {
+    padding: 12px;
+    border: 1px solid rgb(255, 245, 198);
+    border-radius: 10px;
+    background-color: rgb(255, 255, 255);
+    color: rgb(80, 70, 20);
+    font-size: 14px;
+    outline: none;
+}
+
+.inventory-controls input {
+    flex: 2;
+    min-width: 200px;
+}
+
+.inventory-controls select {
+    flex: 1;
+    min-width: 150px;
+    cursor: pointer;
+}
+
+.inventory-controls input:focus,
+.inventory-controls select:focus {
+    border-color: rgb(110, 120, 55);
+    box-shadow: 0 0 5px rgba(110, 120, 55, 0.25);
+}
+
+.plants-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+#message-vide {
+    text-align: center;
+    color: rgb(110, 99, 1);
+    padding: 30px;
+}
+
+

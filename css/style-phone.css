@@ -18,10 +18,30 @@
         grid-column: 1 / -1;
     }
 
-        @media (max-width: 600px) {
         #dashboard h1 {
         font-size: 24px;
         text-align: center;
     }
+
 }
+
+
+@media (max-width: 768px) {
+    .plants-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .inventory-controls input {
+        flex-basis: 100%;
+    }
+}
+
+@media (max-width: 400px) {
+    .plants-container {
+        grid-template-columns: 1fr;
+    }
+
+    .inventory-controls select {
+        flex-basis: 100%;
+    }
 }

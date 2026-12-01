@@ -39,9 +39,43 @@
                 </article>
             </div>
         </section>
-        <section>
-            
-        </section>
+
+<section id="inventaire">
+    <h2>Notre inventaire</h2>
+
+    <div class="inventory-controls">
+        <input
+            type="search"
+            id="recherche-plante"
+            placeholder="Rechercher une plante..."
+            aria-label="Rechercher une plante par nom"
+        >
+
+        <select id="filtre-categorie" aria-label="Filtrer par catégorie">
+            <option value="">Toutes les catégories</option>
+            <option value="Indoor">Indoor</option>
+            <option value="Aromatic">Aromatic</option>
+            <option value="Fruit tree">Fruit tree</option>
+            <option value="Succulent">Succulent</option>
+        </select>
+
+        <select id="tri-plantes" aria-label="Trier les plantes">
+            <option value="">Trier par...</option>
+            <option value="name-asc">Nom : A à Z</option>
+            <option value="name-desc">Nom : Z à A</option>
+            <option value="price-asc">Prix croissant</option>
+            <option value="price-desc">Prix décroissant</option>
+            <option value="quantity">Quantité</option>
+        </select>
+    </div>
+
+    <div class="plants-container" id="liste-plantes"></div>
+
+    <p id="message-vide" hidden>Aucune plante trouvée.</p>
+</section>
+
+
+
     </main>
 </body>
 </html>
