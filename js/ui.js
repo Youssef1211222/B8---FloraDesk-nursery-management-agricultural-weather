@@ -12,9 +12,19 @@ const totalQuantity = document.getElementById("total-quantity");
 
 const totalValue = document.getElementById("total-value");
 
+const messageVide = document.getElementById("message-vide");
+
 
 function displayPlants(plants) {
     listePlantes.innerHTML = "";
+
+    if (plants.length === 0) {
+    messageVide.hidden = false;
+     return;
+    } else {
+        messageVide.hidden = true;
+    }
+
     plants.forEach(plant => {
         const card = document.createElement("article");
 
