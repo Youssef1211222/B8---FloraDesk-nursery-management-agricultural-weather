@@ -33,7 +33,24 @@ function displayPlants(plants) {
         <p>${plant.price} DH</p>
         <p>Stock : ${plant.quantity}</p>
         <span class="stock-status ${plant.quantity <= 5 ? "critical" : "available"}">${stockStatus}</span>
+        <button class="modifier-plante">Modifier</button>
     `;
+
+    const modifierBtn = card.querySelector(".modifier-plante");
+
+    modifierBtn.addEventListener("click", () => {
+        modifierBtn.addEventListener("click", () => {
+            plantToEdit = plant;
+            nomPlante.value = plant.name;
+            document.getElementById("nomScientifique").value = plant.scientificName;
+            categoriePlante.value = plant.category;
+            expositionPlante.value = plant.exposition;
+            quantitePlante.value = plant.quantity;
+            prixPlante.value = plant.price;
+            imagePlante.value = plant.image;
+            plantModal.showModal();
+        });
+    });
 
     listePlantes.appendChild(card);
 

@@ -1,5 +1,7 @@
 let plants = [];
 
+let plantToEdit = null;
+
 getPlants().then(data => {
     plants = data
     console.log(plants)
@@ -86,7 +88,7 @@ formPlante.addEventListener("submit", (event) => {
     }
 
 const newPlant = {
-    id: crypto.randomUUID(),
+    id: plantToEdit ? plantToEdit.id : crypto.randomUUID(), 
     name: nomPlante.value.trim(),
     scientificName: document.getElementById("nomScientifique").value.trim(),
     category: categoriePlante.value,
@@ -96,7 +98,14 @@ const newPlant = {
     image: imagePlante.value.trim()
 };
 
-plants.push(newPlant);
+if (plantToEdit) {
+    const index = plants.findIndex(plant => plant.id === plantToEdit.id);
+    plants[index] = newPlant;
+    plantToEdit = null;
+} else {
+    plants.push(newPlant);
+}
+
 updateDashboard(plants);
 
 filterPlants();
