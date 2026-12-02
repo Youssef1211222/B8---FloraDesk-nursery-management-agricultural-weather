@@ -5,3 +5,7 @@ async function getPlants() {
 
 }
 getPlants()
+
+async function getCityCoordinates() {
+    const response = await fetch()
+}
