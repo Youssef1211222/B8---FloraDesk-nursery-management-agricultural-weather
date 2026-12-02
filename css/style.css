@@ -233,22 +233,6 @@ main button:hover {
     border-radius: 10px;
 }
 
-
-.modal-overlay {
-    position: fixed;
-    inset: 0;
-    background-color: rgba(0, 0, 0, 0.5);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 15px;
-    z-index: 1000;
-}
-
-.modal-overlay[hidden] {
-    display: none;
-}
-
 .plant-modal {
     background-color: rgb(255, 250, 230);
     width: 100%;
@@ -479,4 +463,79 @@ main button:hover {
 .stock-status.available {
     color: #287443;
     background-color: #dcfce7;
+}
+
+#plant-modal:not([open]) {
+    display: none;
+}
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 15px;
+    border: none;
+    background: transparent;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+.modal-overlay[open] {
+    display: flex;
+}
+
+.modal-overlay::backdrop {
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+/* Confirmation Dialog */
+#confirme {
+    border: none;
+    border-radius: 12px;
+    padding: 25px;
+    width: 90%;
+    max-width: 350px;
+    text-align: center;
+    background-color: white;
+    color: #333;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+#confirme::backdrop {
+    background-color: rgba(0, 0, 0, 0.6);
+}
+
+#confirme p {
+    margin-bottom: 20px;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+#confirme button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    margin: 5px;
+}
+
+#confirme button:first-of-type {
+    background-color: #dc3545;
+    color: white;
+}
+
+#confirme button:last-of-type {
+    background-color: #e9ecef;
+    color: #333;
+}
+
+#confirme button:hover {
+    opacity: 0.85;
 }

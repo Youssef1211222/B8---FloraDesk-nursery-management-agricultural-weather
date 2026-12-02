@@ -130,7 +130,7 @@
             </div>
         </section>
 
-        <div class="modal-overlay" id="plant-modal" hidden>
+        <dialog class="modal-overlay" id="plant-modal">
             <div class="plant-modal">
 
                 <div class="modal-header">
@@ -163,6 +163,7 @@
                                 <option value="Succulente">Succulente</option>
                                 <option value="Plante ornementale">Plante ornementale</option>
                             </select>
+                            <small class="error-message" id="erreur-categorie"></small>
                         </div>
 
                         <div class="form-group">
@@ -174,6 +175,7 @@
                                 <option value="Lumière indirecte">Lumière indirecte</option>
                                 <option value="Ombre">Ombre</option>
                             </select>
+                            <small class="error-message" id="erreur-exposition"></small>
                         </div>
 
                     </div>
@@ -207,8 +209,7 @@
 
                 </form>
             </div>
-        </div>
-
+        </dialog>
     </main>
 
     <footer class="site-footer">
@@ -243,6 +244,7 @@
 
     <script src="js/api.js"></script>
     <script src="js/ui.js"></script>
+    <script src="js/validation.js"></script>
     <script src="js/main.js"></script>
 
 </body>
