@@ -51,11 +51,9 @@ header div p {
 
 main button {
     border-radius: 10px;
-    background-color: rgb(52, 99, 6);
-    color: white;
     font-size: 14px;
     height: 40px;
-    border: solid  rgb(228, 222, 194);
+    border: solid rgb(228, 222, 194);
     box-shadow: 0 3px 8px rgba(80, 65, 10, 0.25);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
     margin-top: 5px;
@@ -538,4 +536,14 @@ main button:hover {
 
 #confirme button:hover {
     opacity: 0.85;
+}
+
+.modifier-plante {
+    background-color: #d6a323;
+    color: white;
+}
+
+.supprimer-plante {
+    background-color: #dc3545;
+    color: white;
 }

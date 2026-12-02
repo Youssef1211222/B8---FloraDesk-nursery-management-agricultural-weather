@@ -34,22 +34,52 @@ function displayPlants(plants) {
         <p>Stock : ${plant.quantity}</p>
         <span class="stock-status ${plant.quantity <= 5 ? "critical" : "available"}">${stockStatus}</span>
         <button class="modifier-plante">Modifier</button>
+        <button class="supprimer-plante">Supprimer</button>
     `;
 
     const modifierBtn = card.querySelector(".modifier-plante");
 
     modifierBtn.addEventListener("click", () => {
-        modifierBtn.addEventListener("click", () => {
-            plantToEdit = plant;
-            nomPlante.value = plant.name;
-            document.getElementById("nomScientifique").value = plant.scientificName;
-            categoriePlante.value = plant.category;
-            expositionPlante.value = plant.exposition;
-            quantitePlante.value = plant.quantity;
-            prixPlante.value = plant.price;
-            imagePlante.value = plant.image;
-            plantModal.showModal();
-        });
+        plantToEdit = plant;
+        nomPlante.value = plant.name;
+        document.getElementById("nomScientifique").value = plant.scientificName;
+        categoriePlante.value = plant.category;
+        expositionPlante.value = plant.exposition;
+        quantitePlante.value = plant.quantity;
+        prixPlante.value = plant.price;
+        imagePlante.value = plant.image;
+        plantModal.showModal();
+    });
+
+
+    const supprimerBtn = card.querySelector(".supprimer-plante");
+
+    supprimerBtn.addEventListener("click", () => {
+    const confirme = document.createElement("dialog");
+    const question = document.createElement("p");
+    const oui = document.createElement("button");
+    const non = document.createElement("button");
+
+    question.textContent = "Voulez-vous vraiment supprimer cette plante ?";
+    oui.textContent = "Oui, supprimer";
+    non.textContent = "Annuler";
+
+    confirme.id = "confirme";
+
+    confirme.append(question, oui, non);
+    document.body.appendChild(confirme);
+
+    confirme.showModal();
+    non.addEventListener("click", () => {
+    confirme.close();
+    confirme.remove();
+});
+
+    oui.addEventListener("click", () => {
+        deletePlant(plant.id);
+        confirme.close();
+        confirme.remove();
+    });
     });
 
     listePlantes.appendChild(card);

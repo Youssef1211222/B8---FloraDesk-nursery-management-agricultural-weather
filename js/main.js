@@ -1,5 +1,11 @@
 let plants = [];
 
+function deletePlant(id) {
+    plants = plants.filter(p => p.id !== id);
+    updateDashboard(plants);
+    filterPlants();
+}
+
 let plantToEdit = null;
 
 getPlants().then(data => {
