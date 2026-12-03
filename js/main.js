@@ -120,5 +120,51 @@ formPlante.reset();
 plantModal.close();
 });
 
+async function searchWeather(city) {
+    const coordinates = await getCityCoordinates(city)
+
+    if (!coordinates) {
+    return null;
+    }
+
+    const coordinatesN = await getWeather(coordinates.latitude , coordinates.longitude)
+    return coordinatesN;
+}
 
 
+
+const formMeteo = document.getElementById("form-meteo");
+const ville = document.getElementById("ville");
+const chargementMeteo = document.getElementById("chargement-meteo");
+const erreurMeteo = document.getElementById("erreur-meteo");
+const resultatMeteo = document.getElementById("resultat-meteo");
+
+const nomVille = document.getElementById("nom-ville");
+const temperature = document.getElementById("temperature");
+const vent = document.getElementById("vent");
+const precipitations = document.getElementById("precipitations");
+const conseilArrosage = document.getElementById("conseil-arrosage");
+
+formMeteo.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const city = ville.value.trim();
+
+    const weather = await searchWeather(city);
+    if (!weather) {
+    erreurMeteo.textContent = "Ville introuvable";
+    erreurMeteo.hidden = false;
+    return;
+}
+
+nomVille.textContent = city;
+temperature.textContent = weather.current.temperature_2m + " °C";
+vent.textContent = weather.current.wind_speed_10m + " km/h";
+precipitations.textContent = weather.current.precipitation + " mm";
+
+if (weather.current.precipitation > 0) {
+    conseilArrosage.textContent = "Pas besoin d'arroser pour le moment, des précipitations sont prévues.";
+} else {
+    conseilArrosage.textContent = "Pensez à arroser vos plantes, aucune précipitation actuellement.";
+}
+});

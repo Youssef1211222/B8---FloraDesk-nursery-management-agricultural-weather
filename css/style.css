@@ -49,6 +49,12 @@ header div p {
     letter-spacing: 1.5px;
 }
 
+.AjouterBTN{
+    margin-top: 20px;
+    background-color: #12de5a;
+    color: rgb(255, 255, 255);
+}
+
 main button {
     border-radius: 10px;
     font-size: 14px;
