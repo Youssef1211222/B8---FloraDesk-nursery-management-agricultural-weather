@@ -498,7 +498,6 @@ main button:hover {
     background-color: rgba(0, 0, 0, 0.5);
 }
 
-/* Confirmation Dialog */
 #confirme {
     border: none;
     border-radius: 12px;
@@ -552,4 +551,56 @@ main button:hover {
 .supprimer-plante {
     background-color: #dc3545;
     color: white;
+}
+
+
+#afficher-plus {
+    display: block;
+    margin: 30px auto;
+    padding: 12px 32px;
+    border: 1px solid #71834b;
+    border-radius: 10px;
+    background: #71834b;
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+#afficher-plus:hover {
+    background: #596b38;
+    transform: translateY(-2px);
+}
+
+#afficher-plus:active {
+    transform: scale(0.97);
+}
+
+#afficher-plus[hidden] {
+    display: none;
+}
+
+#chargement-meteo {
+    margin: 18px 0;
+    color: #71834b;
+    font-weight: 600;
+    text-align: center;
+}
+
+#erreur-meteo {
+    margin: 18px 0;
+    padding: 13px 16px;
+    border: 1px solid #e5a5a5;
+    border-left: 4px solid #dc5555;
+    border-radius: 8px;
+    background: #fff0f0;
+    color: #a52d2d;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+#erreur-meteo[hidden],
+#chargement-meteo[hidden] {
+    display: none;
 }
