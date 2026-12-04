@@ -1,53 +1,50 @@
+
 @media (max-width: 600px) {
     header {
         flex-direction: column;
         align-items: center;
         gap: 15px;
+        width: 100%;
     }
-        header button {
+
+    header nav {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: nowrap;
+        gap: 10px;
+        width: 100%;
+        padding: 0 8px;
+    }
+
+    header nav a {
+        white-space: nowrap;
+        flex-shrink: 0;
+        font-size: 14px;
+        padding: 10px 12px;
+    }
+
+    header button {
         width: fit-content;
         align-self: center;
         margin-top: 5px;
         padding: 10px 18px;
     }
+
+    #dashboard h1 {
+        font-size: 24px;
+        text-align: center;
+    }
+
     .kpi-container {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
     }
 
     .kpi-container article:last-child {
         grid-column: 1 / -1;
     }
 
-        #dashboard h1 {
-        font-size: 24px;
-        text-align: center;
-    }
-
-}
-
-
-@media (max-width: 768px) {
-    .plants-container {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .inventory-controls input {
-        flex-basis: 100%;
-    }
-}
-
-@media (max-width: 400px) {
-    .plants-container {
-        grid-template-columns: 1fr;
-    }
-
-    .inventory-controls select {
-        flex-basis: 100%;
-    }
-}
-
-
-@media (max-width: 600px) {
     #form-meteo {
         flex-direction: column;
     }
@@ -59,10 +56,7 @@
     .weather-card {
         padding: 15px;
     }
-}
 
-
-@media (max-width: 600px) {
     .plant-modal {
         padding: 18px;
     }
@@ -83,10 +77,7 @@
     .modal-header h2 {
         font-size: 20px;
     }
-}
 
-
-@media (max-width: 600px) {
     .footer-content {
         grid-template-columns: 1fr;
         gap: 25px;
@@ -97,21 +88,87 @@
     }
 }
 
-@media (max-width: 1024px) {
-    .plants-container {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-}
-
 @media (max-width: 768px) {
     .plants-container {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 15px;
     }
+
+    .inventory-controls input {
+        flex-basis: 100%;
+    }
 }
 
 @media (max-width: 400px) {
+    header nav {
+        gap: 6px;
+        padding: 0 5px;
+    }
+
+    header nav a {
+        font-size: 13px;
+        padding: 9px 10px;
+    }
+
     .plants-container {
         grid-template-columns: 1fr;
+    }
+
+    .inventory-controls select {
+        flex-basis: 100%;
+    }
+}
+
+
+@media (max-width: 600px) {
+    header {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 20px 10px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+    }
+
+    header > div {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        width: 100%;
+    }
+
+    header > div img {
+        width: 38px;
+        height: 38px;
+        object-fit: contain;
+    }
+
+    header nav {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+    }
+
+    header nav a {
+        white-space: nowrap;
+        flex-shrink: 0;
+        padding: 10px 11px;
+        font-size: 13px;
+    }
+
+    main {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .AjouterBTN {
+        display: block;
+        width: fit-content;
+        margin: 20px auto;
     }
 }
