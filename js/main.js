@@ -109,7 +109,7 @@ if (plantToEdit) {
     plants[index] = newPlant;
     plantToEdit = null;
 } else {
-    plants.push(newPlant);
+    plants.unshift(newPlant);
 }
 
 updateDashboard(plants);
@@ -149,15 +149,20 @@ formMeteo.addEventListener("submit", async (event) => {
     event.preventDefault();
 
     const city = ville.value.trim();
-
-    const weather = await searchWeather(city);
+    chargementMeteo.hidden = false
+    erreurMeteo.hidden = true
+    resultatMeteo.hidden = true
+    let weather = null
+    try {
+        weather = await searchWeather(city);
+    
     if (!weather) {
     erreurMeteo.textContent = "Ville introuvable";
     erreurMeteo.hidden = false;
+    resultatMeteo.hidden = true
     return;
-}
-
-nomVille.textContent = city;
+    }
+    nomVille.textContent = city;
 temperature.textContent = weather.current.temperature_2m + " °C";
 vent.textContent = weather.current.wind_speed_10m + " km/h";
 precipitations.textContent = weather.current.precipitation + " mm";
@@ -167,4 +172,13 @@ if (weather.current.precipitation > 0) {
 } else {
     conseilArrosage.textContent = "Pensez à arroser vos plantes, aucune précipitation actuellement.";
 }
+
+resultatMeteo.hidden = false
+}catch(error) {
+    erreurMeteo.textContent = "Erreur de connexion. Veuillez réessayer."
+    erreurMeteo.hidden = false
+}finally {
+    chargementMeteo.hidden = true
+}
+
 });
